@@ -1,0 +1,10 @@
+{{- if eq .Type "alert" -}}
+{{- $type := .AlertType -}}
+{{- if not (in (slice "note" "tip" "important" "warning" "caution") $type) }}{{ $type = "note" }}{{ end -}}
+<div class="alert alert-{{ $type }}" role="note">
+  <p class="alert-title">{{ partial "icon.html" $type }}{{ with .AlertTitle }}{{ . }}{{ else }}{{ T $type }}{{ end }}</p>
+  {{ .Text }}
+</div>
+{{- else -}}
+<blockquote>{{ .Text }}</blockquote>
+{{- end -}}

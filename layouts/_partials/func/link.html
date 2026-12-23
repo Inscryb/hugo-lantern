@@ -1,0 +1,13 @@
+{{/* Address of a link written in settings or front matter: a page's path, a path on this site, or a full address. Takes dict "page" "url". */}}
+{{- $out := .url -}}
+{{- $u := urls.Parse .url -}}
+{{- if and (not $u.IsAbs) (not $u.Host) $u.Path -}}
+  {{- with .page.GetPage $u.Path -}}
+    {{- $out = .RelPermalink -}}
+    {{- with $u.RawQuery }}{{ $out = printf "%s?%s" $out . }}{{ end -}}
+    {{- with $u.Fragment }}{{ $out = printf "%s#%s" $out . }}{{ end -}}
+  {{- else -}}
+    {{- $out = strings.TrimPrefix "/" .url | relURL -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

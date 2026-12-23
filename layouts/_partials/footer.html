@@ -1,0 +1,8 @@
+<footer class="footer">
+  <div class="footer-inner">
+    <p>{{ with site.Copyright }}{{ . | $.Page.RenderString }}{{ else }}© {{ now.Year }} {{ site.Title }}{{ end }}</p>
+    {{ with site.Menus.footer }}
+    <ul>{{ range . }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>{{ end }}</ul>
+    {{ end }}
+  </div>
+</footer>

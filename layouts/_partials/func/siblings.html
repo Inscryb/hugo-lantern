@@ -1,0 +1,14 @@
+{{/* The articles before and after a page: dict "prev" "next". */}}
+{{- $prev := false -}}{{- $next := false -}}
+{{- $page := . -}}
+{{- with partial "func/top-section.html" . -}}
+  {{- $pages := partialCached "func/ordered-pages.html" . .RelPermalink -}}
+  {{- range $i, $p := $pages -}}
+    {{- if eq $p $page -}}
+      {{- if gt $i 0 -}}{{- $prev = index $pages (sub $i 1) -}}{{- end -}}
+      {{- if lt (add $i 1) (len $pages) -}}{{- $next = index $pages (add $i 1) -}}{{- end -}}
+      {{- break -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return dict "prev" $prev "next" $next -}}

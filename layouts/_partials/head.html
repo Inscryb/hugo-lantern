@@ -1,0 +1,30 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ or .Title (T "notFoundTitle") }} - {{ site.Title }}{{ end }}</title>
+{{ with or .Description site.Params.description }}<meta name="description" content="{{ . | plainify | htmlUnescape }}">{{ end }}
+{{ if ne .Kind "404" }}<link rel="canonical" href="{{ .Permalink }}">{{ end }}
+{{ range .Translations }}<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+{{ end }}
+{{ range .AlternativeOutputFormats }}<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .RelPermalink }}" title="{{ site.Title }}">
+{{ end }}
+<link rel="icon" href="{{ partial "func/file-url.html" (dict "page" . "src" (or site.Params.favicon "favicon.svg")) }}">
+{{/* Runs before the page is drawn, so neither the colors nor the sidebar flash. */}}
+<script>
+(function(d){d.classList.add('js');try{var s=localStorage.getItem('lantern-scheme');if(s)d.dataset.scheme=s;if(localStorage.getItem('lantern-sidebar')==='closed')d.dataset.sidebar='closed'}catch(e){}})(document.documentElement)
+</script>
+{{- $css := slice -}}
+{{- range slice "tokens" "base" "layout" "components" "prose" "syntax" "custom" -}}
+  {{- with resources.Get (printf "css/%s.css" .) -}}{{- $css = $css | append . -}}{{- end -}}
+{{- end }}
+{{- with $css | resources.Concat "css/lantern.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+{{- end }}
+{{- with site.Params.accentColor }}
+<style>:root{--accent:{{ . }}}</style>
+{{- end }}
+{{- with resources.Get "js/main.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>
+{{- end }}
+{{ partial "opengraph.html" . }}
+{{ partial "twitter_cards.html" . }}
+{{ partial "custom/head-end.html" . }}

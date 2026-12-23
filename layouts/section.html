@@ -1,0 +1,13 @@
+{{ define "main" }}
+{{ if .Parent.IsHome }}
+  {{ partial "landing.html" . }}
+{{ else }}
+  <div class="article-grid">
+    <article class="article">
+      {{ partial "article-header.html" . }}
+      {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+      {{ partial "page-list.html" .Pages }}
+    </article>
+  </div>
+{{ end }}
+{{ end }}

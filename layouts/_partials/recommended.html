@@ -1,0 +1,31 @@
+{{- $page := . -}}
+{{- $pages := slice -}}
+{{- range .Params.recommended -}}
+  {{- $ref := . -}}
+  {{- with $page.GetPage $ref -}}
+    {{- $pages = $pages | append . -}}
+  {{- else -}}
+    {{- warnf "%s: recommended page %q was not found" $page.Path $ref -}}
+  {{- end -}}
+{{- end -}}
+{{- with $pages }}
+<section class="band" data-carousel aria-labelledby="recommended-title">
+  <div class="frame">
+    <div class="carousel-head">
+      <h2 id="recommended-title">{{ T "recommended" }}</h2>
+      <div class="carousel-buttons js-only" hidden>
+        <button type="button" class="icon-button" data-carousel-back aria-label="{{ T "previousItems" }}">{{ partial "icon.html" "back" }}</button>
+        <button type="button" class="icon-button" data-carousel-next aria-label="{{ T "nextItems" }}">{{ partial "icon.html" "arrow" }}</button>
+      </div>
+    </div>
+    <ul class="carousel" data-carousel-track>
+      {{ range . }}
+      <li class="cell">
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        {{ with .Description }}<p>{{ . | $page.RenderString }}</p>{{ end }}
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+{{- end -}}

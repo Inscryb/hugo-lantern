@@ -1,0 +1,5 @@
+{{- with site.Params.logo -}}
+  <img src="{{ partial "func/file-url.html" (dict "page" $ "src" .) }}" alt="" height="28">
+{{- else -}}
+  <svg viewBox="0 0 24 28" width="24" height="28" aria-hidden="true"><path d="M8 6a4 4 0 0 1 8 0" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 8.500h16M5 25h14" stroke="currentColor" stroke-width="2.250" stroke-linecap="round"/><path d="M6.500 11h11l2 11.500h-15z" fill="var(--accent)"/></svg>
+{{- end -}}

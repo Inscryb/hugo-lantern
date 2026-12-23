@@ -1,0 +1,34 @@
+{{ define "main" }}
+{{- $siblings := partial "func/siblings.html" . -}}
+{{- $toc := "" -}}
+{{- if and (ne .Params.toc false) (in .TableOfContents "<li>") -}}
+  {{- $toc = replace .TableOfContents `<nav id="TableOfContents">` "" | replaceRE `</nav>\s*$` "" | safeHTML -}}
+{{- end -}}
+<div class="article-grid">
+  <article class="article">
+    {{ partial "article-header.html" . }}
+    {{ with $toc }}
+    <details class="toc-inline">
+      <summary>{{ T "inThisArticle" }}{{ partial "icon.html" "chevron" }}</summary>
+      <nav class="toc" aria-label="{{ T "inThisArticle" }}">{{ . }}</nav>
+    </details>
+    {{ end }}
+    <div class="prose">{{ .Content }}</div>
+    {{ partial "article-footer.html" (dict "page" . "siblings" $siblings) }}
+  </article>
+  <div class="rail">
+    {{ with $toc }}
+    <nav class="toc" aria-labelledby="toc-title" data-toc>
+      <h2 class="rail-title" id="toc-title">{{ T "inThisArticle" }}</h2>
+      {{ . }}
+    </nav>
+    {{ end }}
+    {{ with $siblings.next }}
+    <div class="up-next">
+      <h2 class="rail-title">{{ T "upNext" }}</h2>
+      <a href="{{ .RelPermalink }}">{{ .Title }} {{ partial "icon.html" "arrow" }}</a>
+    </div>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

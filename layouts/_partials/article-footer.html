@@ -1,0 +1,40 @@
+{{- $page := .page -}}
+{{- if or .siblings.prev .siblings.next }}
+<nav class="pager" aria-label="{{ T "articleNavigation" }}">
+  {{ with .siblings.prev }}<a rel="prev" href="{{ .RelPermalink }}"><span>{{ T "previous" }}</span>{{ .LinkTitle }}</a>{{ end }}
+  {{ with .siblings.next }}<a rel="next" class="pager-next" href="{{ .RelPermalink }}"><span>{{ T "next" }}</span>{{ .LinkTitle }}</a>{{ end }}
+</nav>
+{{- end }}
+{{- $action := (or site.Params.feedback dict).action }}
+{{- $edit := "" }}
+{{- with site.Params.editURL }}{{ with $page.File }}{{ $edit = printf "%s/%s" (strings.TrimSuffix "/" site.Params.editURL) (path.Join .Path) }}{{ end }}{{ end }}
+{{- $updated := and site.Params.showLastUpdated (not $page.Lastmod.IsZero) }}
+{{- if or $action $edit $updated site.Menus.support }}
+<section class="help" aria-labelledby="help-title">
+  <h2 id="help-title">{{ T "help" }}</h2>
+  <div class="help-grid">
+    {{ with $action }}
+    <form class="feedback" action="{{ . }}" method="post" data-feedback data-error="{{ T "feedbackError" }}" data-thanks="{{ T "feedbackThanks" }}">
+      <fieldset>
+        <legend>{{ T "feedbackQuestion" }}</legend>
+        <label class="choice"><input type="radio" name="helpful" value="yes" required> {{ T "yes" }}</label>
+        <label class="choice"><input type="radio" name="helpful" value="no"> {{ T "no" }}</label>
+      </fieldset>
+      <input type="hidden" name="page" value="{{ $page.Permalink }}">
+      <div class="feedback-more">
+        <label>{{ T "feedbackComment" }}<textarea name="comment" rows="3"></textarea></label>
+        <button class="button">{{ T "send" }}</button>
+      </div>
+      <p role="status" data-feedback-status></p>
+    </form>
+    {{ end }}
+    {{ if or $edit $updated site.Menus.support }}
+    <ul class="help-links">
+      {{ with $edit }}<li><a href="{{ . }}">{{ partial "icon.html" "edit" }} {{ T "editPage" }}</a></li>{{ end }}
+      {{ range site.Menus.support }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>{{ end }}
+      {{ if $updated }}<li class="muted">{{ T "lastUpdated" }} <time datetime="{{ $page.Lastmod.Format "2006-01-02" }}">{{ $page.Lastmod | time.Format ":date_long" }}</time></li>{{ end }}
+    </ul>
+    {{ end }}
+  </div>
+</section>
+{{- end }}

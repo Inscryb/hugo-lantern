@@ -1,0 +1,10 @@
+{{/* Every article under a section, in the order the sidebar shows them. */}}
+{{- $out := slice -}}
+{{- range .Pages -}}
+  {{- if .IsSection -}}
+    {{- range partial "func/ordered-pages.html" . -}}{{- $out = $out | append . -}}{{- end -}}
+  {{- else -}}
+    {{- $out = $out | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

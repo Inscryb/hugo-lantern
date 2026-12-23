@@ -1,0 +1,68 @@
+{{- $page := . -}}
+{{- $versions := site.Params.versions -}}
+{{- $current := "" -}}
+{{- range $versions }}{{ if .current }}{{ $current = .name }}{{ end }}{{ end -}}
+{{- if and $versions (not $current) }}{{ $current = (index $versions 0).name }}{{ end -}}
+{{- $versionLabel := or site.Params.versionLabel (T "version") -}}
+<header class="header">
+  <a class="brand" href="{{ site.Home.RelPermalink }}">{{ partial "logo.html" . }}<span>{{ site.Title }}</span></a>
+  {{ with $versions }}
+  <div class="header-cell wide-only">
+    <span class="muted" id="version-label">{{ $versionLabel }}:</span>
+    <details class="dropdown">
+      <summary class="pill" aria-describedby="version-label">{{ $current }}{{ partial "icon.html" "chevron" }}</summary>
+      <ul class="popover">
+        {{ range . }}<li><a href="{{ partial "func/link.html" (dict "page" $page "url" .url) }}"{{ if eq .name $current }} aria-current="true"{{ end }}>{{ .name }}</a></li>{{ end }}
+      </ul>
+    </details>
+  </div>
+  {{ end }}
+  {{ with site.Menus.main }}
+  <nav class="header-nav wide-only" aria-label="{{ T "siteNavigation" }}">
+    {{ range . }}<a href="{{ .URL }}"{{ if or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) }} aria-current="true"{{ end }}>{{ .Name }}</a>{{ end }}
+  </nav>
+  {{ end }}
+  <div class="header-end">
+    {{ if ne site.Params.search false }}
+    <button type="button" class="search-button" data-search-open aria-label="{{ T "searchDocs" }}">
+      {{ partial "icon.html" "search" }}<span>{{ T "searchDocs" }}</span><kbd>/</kbd>
+    </button>
+    {{ end }}
+    {{ if .IsTranslated }}
+    <details class="dropdown dropdown-end wide-only">
+      <summary class="icon-button" aria-label="{{ T "language" }}: {{ site.Language.Label }}">{{ partial "icon.html" "globe" }}<span>{{ site.Language.Label }}</span>{{ partial "icon.html" "chevron" }}</summary>
+      <ul class="popover">
+        {{ range .AllTranslations }}<li><a href="{{ .RelPermalink }}" lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}"{{ if eq .Language.Lang site.Language.Lang }} aria-current="true"{{ end }}>{{ .Language.Label }}</a></li>{{ end }}
+      </ul>
+    </details>
+    {{ end }}
+    <details class="dropdown dropdown-end js-only">
+      <summary class="icon-button" aria-label="{{ T "colorScheme" }}">{{ partial "icon.html" "scheme" }}</summary>
+      <ul class="popover">
+        {{ range slice "auto" "light" "dark" }}<li><button type="button" data-scheme-set="{{ . }}" aria-pressed="false">{{ T (printf "color%s" (title .)) }}</button></li>{{ end }}
+      </ul>
+    </details>
+    {{ with site.Params.headerButton }}{{ if .url }}
+    <a class="button wide-only" href="{{ partial "func/link.html" (dict "page" $page "url" .url) }}">{{ .label }}</a>
+    {{ end }}{{ end }}
+    {{ if or site.Menus.main $versions .IsTranslated site.Params.headerButton }}
+    <details class="dropdown dropdown-end narrow-only">
+      <summary class="icon-button" aria-label="{{ T "menu" }}">{{ partial "icon.html" "menu" }}</summary>
+      <div class="popover">
+        <ul>
+          {{ range site.Menus.main }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>{{ end }}
+          {{ with site.Params.headerButton }}{{ if .url }}<li><a href="{{ partial "func/link.html" (dict "page" $page "url" .url) }}">{{ .label }}</a></li>{{ end }}{{ end }}
+        </ul>
+        {{ with $versions }}
+        <p class="popover-title">{{ $versionLabel }}</p>
+        <ul>{{ range . }}<li><a href="{{ partial "func/link.html" (dict "page" $page "url" .url) }}"{{ if eq .name $current }} aria-current="true"{{ end }}>{{ .name }}</a></li>{{ end }}</ul>
+        {{ end }}
+        {{ if .IsTranslated }}
+        <p class="popover-title">{{ T "language" }}</p>
+        <ul>{{ range .AllTranslations }}<li><a href="{{ .RelPermalink }}" lang="{{ .Language.Locale }}"{{ if eq .Language.Lang site.Language.Lang }} aria-current="true"{{ end }}>{{ .Language.Label }}</a></li>{{ end }}</ul>
+        {{ end }}
+      </div>
+    </details>
+    {{ end }}
+  </div>
+</header>

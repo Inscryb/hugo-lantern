@@ -1,0 +1,23 @@
+{{ define "main" }}
+<div class="band">
+  <div class="frame home-hero">
+    <div class="home-hero-text">
+      <h1>{{ or .Title site.Title }}</h1>
+      {{ with or .Description site.Params.description }}<p class="lead">{{ . | $.Page.RenderString }}</p>{{ end }}
+    </div>
+    {{ partial "hero-art.html" . }}
+  </div>
+  {{ if ne site.Params.search false }}
+  <div class="frame home-search">
+    <button type="button" class="search-wide" data-search-open>
+      <span>{{ T "searchAnything" }}</span><kbd>/</kbd>
+    </button>
+  </div>
+  {{ end }}
+</div>
+{{ partial "recommended.html" . }}
+{{ partial "home-directory.html" . }}
+{{ with .Content }}
+<div class="band"><div class="frame frame-pad prose">{{ . }}</div></div>
+{{ end }}
+{{ end }}

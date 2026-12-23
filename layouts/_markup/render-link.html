@@ -1,0 +1,19 @@
+{{- /* Links to a content file (other-page.md) or page path become the page's address. */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $href := .Destination -}}
+{{- if and (not $u.IsAbs) (not $u.Host) $u.Path -}}
+  {{- with or (.PageInner.GetPage $u.Path) (.PageInner.GetPage (strings.TrimSuffix "/" $u.Path)) -}}
+    {{- $href = .RelPermalink -}}
+    {{- with $u.RawQuery }}{{ $href = printf "%s?%s" $href . }}{{ end -}}
+    {{- with $u.Fragment }}{{ $href = printf "%s#%s" $href . }}{{ end -}}
+  {{- else -}}
+    {{- with .PageInner.Resources.Get $u.Path -}}
+      {{- $href = .RelPermalink -}}
+    {{- else -}}
+      {{- if strings.HasSuffix $u.Path ".md" }}{{ warnf "%s: link to %q was not found" .Page.Path .Destination }}{{ end -}}
+      {{- if strings.HasPrefix $href "/" }}{{ $href = relURL (strings.TrimPrefix "/" $href) }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<a href="{{ $href | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>
+{{- /**/ -}}

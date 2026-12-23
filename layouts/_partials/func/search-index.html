@@ -1,0 +1,17 @@
+{{/* Publishes the search index of the current language and gives its address. */}}
+{{- $items := slice -}}
+{{- range site.Pages -}}
+  {{- if and (or .IsPage .IsSection) (ne .Params.search false) .RelPermalink -}}
+    {{- $crumbs := slice -}}
+    {{- range .Ancestors.Reverse -}}{{- if not .IsHome -}}{{- $crumbs = $crumbs | append .LinkTitle -}}{{- end -}}{{- end -}}
+    {{- $items = $items | append (dict
+      "u" .RelPermalink
+      "t" (or .Title .LinkTitle)
+      "c" (delimit $crumbs " / ")
+      "d" (or .Description "")
+      "b" (.Plain | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace)
+    ) -}}
+  {{- end -}}
+{{- end -}}
+{{- $r := resources.FromString (printf "search/%s.json" site.Language.Lang) (jsonify $items) | fingerprint -}}
+{{- return $r.RelPermalink -}}

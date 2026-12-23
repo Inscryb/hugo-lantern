@@ -1,0 +1,5 @@
+{{- $link := .Get "link" -}}
+{{- $title := .Get "title" -}}
+{{- if not $title }}{{ with .Page.GetPage $link }}{{ $title = .Title }}{{ end }}{{ end -}}
+{{- if not $title }}{{ errorf "The card shortcode needs a title when its link is not a page: %s" .Position }}{{ end -}}
+<li><a href="{{ partial "func/link.html" (dict "page" .Page "url" $link) }}">{{ $title }}</a>{{ with .Inner | strings.TrimSpace }}<p>{{ . | $.Page.RenderString }}</p>{{ end }}</li>

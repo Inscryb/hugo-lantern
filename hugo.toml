@@ -1,0 +1,9 @@
+# Settings of the theme itself. A site's own settings win over these.
+[module]
+  [module.hugoVersion]
+    min = "0.158.0"
+
+[params]
+  colorScheme = "auto"
+  search = true
+  copyMarkdown = true

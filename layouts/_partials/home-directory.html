@@ -1,0 +1,28 @@
+{{/* The "home" menu as columns of links. Without that menu: every section and what is in it. */}}
+<section class="band" aria-labelledby="all-docs">
+  <div class="frame">
+    <h2 class="directory-title" id="all-docs">{{ T "allDocs" }}</h2>
+    <div class="cells-clip"><div class="directory">
+      {{ with site.Menus.home }}
+        {{ range . }}
+        <div class="directory-group">
+          <h3>{{ .Name }}</h3>
+          <ul>
+            {{ range .Children }}
+            {{ $external := and (urls.Parse .URL).IsAbs (not .Page) }}
+            <li><a href="{{ .URL }}">{{ .Name }}{{ if $external }} {{ partial "icon.html" "external" }}{{ end }}</a></li>
+            {{ end }}
+          </ul>
+        </div>
+        {{ end }}
+      {{ else }}
+        {{ range .Sections }}
+        <div class="directory-group">
+          <h3><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h3>
+          <ul>{{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}</ul>
+        </div>
+        {{ end }}
+      {{ end }}
+    </div></div>
+  </div>
+</section>

@@ -1,0 +1,9 @@
+{{ define "main" }}
+<div class="article-grid">
+  <article class="article">
+    {{ partial "article-header.html" . }}
+    {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+    {{ partial "page-list.html" .Pages.ByTitle }}
+  </article>
+</div>
+{{ end }}

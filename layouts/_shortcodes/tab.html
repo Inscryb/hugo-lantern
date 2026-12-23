@@ -1,0 +1,6 @@
+{{- $label := or (.Get "label") (.Get 0) -}}
+{{- if not .Parent }}{{ errorf "The tab shortcode must be inside tabs: %s" .Position }}{{ end -}}
+<section class="tab" data-label="{{ $label }}">
+<p class="tab-label">{{ $label }}</p>
+{{ .Inner | strings.TrimSpace | .Page.RenderString (dict "display" "block") }}
+</section>

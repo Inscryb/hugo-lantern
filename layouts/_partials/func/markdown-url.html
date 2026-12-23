@@ -1,0 +1,12 @@
+{{/* Publishes a page's Markdown next to its HTML and gives the address. */}}
+{{- $base := strings.TrimSuffix "/" (urls.Parse site.BaseURL).Path -}}
+{{- $path := strings.TrimPrefix $base (urls.PathUnescape .RelPermalink) -}}
+{{- if strings.HasSuffix $path "/" -}}
+  {{- $path = printf "%sindex.md" $path -}}
+{{- else -}}
+  {{- $path = printf "%s.md" (strings.TrimSuffix ".html" $path) -}}
+{{- end -}}
+{{- $text := printf "# %s\n\n" .Title -}}
+{{- with .Description -}}{{- $text = printf "%s%s\n\n" $text . -}}{{- end -}}
+{{- $text = printf "%s%s" $text (strings.TrimLeft "\n" .RawContent) -}}
+{{- return (resources.FromString $path $text).RelPermalink -}}

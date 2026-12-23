@@ -1,0 +1,27 @@
+{{- $top := partial "func/top-section.html" . -}}
+<!doctype html>
+<html lang="{{ site.Language.Locale }}" dir="{{ or site.Language.Direction "ltr" }}" data-scheme="{{ or site.Params.colorScheme "auto" }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body{{ if $top }} class="has-sidebar"{{ end }}>
+  <a class="skip-link" href="#content">{{ T "skipToContent" }}</a>
+  {{ partial "header.html" . }}
+  {{- if not .IsHome }}
+    {{ partial "breadcrumbs.html" (dict "page" . "top" $top) }}
+  {{- end }}
+  <div class="shell">
+    {{- with $top }}
+      {{ partial "sidebar.html" (dict "page" $ "top" .) }}
+    {{- end }}
+    <main id="content" class="main" tabindex="-1">
+      {{ block "main" . }}{{ end }}
+    </main>
+  </div>
+  {{ partial "footer.html" . }}
+  {{- if ne site.Params.search false }}
+    {{ partial "search-dialog.html" . }}
+  {{- end }}
+  {{ partial "custom/body-end.html" . }}
+</body>
+</html>

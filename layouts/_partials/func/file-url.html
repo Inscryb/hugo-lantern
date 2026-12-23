@@ -1,0 +1,13 @@
+{{/* URL of a file named in settings or front matter: a page resource, a file in assets/ or static/, or a full address. Takes dict "page" "src". */}}
+{{- $src := .src -}}
+{{- $url := "" -}}
+{{- if (urls.Parse $src).IsAbs -}}
+  {{- $url = $src -}}
+{{- else -}}
+  {{- with or (.page.Resources.Get $src) (resources.Get $src) -}}
+    {{- $url = .RelPermalink -}}
+  {{- else -}}
+    {{- $url = strings.TrimPrefix "/" $src | relURL -}}
+  {{- end -}}
+{{- end -}}
+{{- return $url -}}

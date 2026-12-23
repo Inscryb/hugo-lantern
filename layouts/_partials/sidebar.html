@@ -1,0 +1,6 @@
+<aside class="sidebar" id="sidebar">
+  <a class="sidebar-title" href="{{ .top.RelPermalink }}"{{ if eq .page .top }} aria-current="page"{{ end }}>{{ .top.LinkTitle }}</a>
+  <nav aria-label="{{ .top.LinkTitle }}">
+    {{ partial "sidebar-tree.html" (dict "section" .top "page" .page "level" 1) }}
+  </nav>
+</aside>

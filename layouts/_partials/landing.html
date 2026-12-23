@@ -1,0 +1,57 @@
+<div class="band band-first">
+  <div class="frame landing-hero">
+    <div class="landing-hero-text">
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}<p class="lead">{{ . | $.Page.RenderString }}</p>{{ end }}
+      {{ with .Params.actions }}
+      <p class="actions">
+        {{ range $i, $a := . }}
+          <a class="button{{ if eq $i 0 }} button-primary{{ end }}" href="{{ partial "func/link.html" (dict "page" $ "url" $a.url) }}">{{ $a.label }}</a>
+        {{ end }}
+      </p>
+      {{ end }}
+    </div>
+    {{ with .Params.image }}<img class="landing-hero-image" src="{{ partial "func/file-url.html" (dict "page" $ "src" .) }}" alt="">{{ end }}
+  </div>
+</div>
+{{ partial "recommended.html" . }}
+{{ with .Content }}
+<div class="band"><div class="frame frame-pad prose">{{ . }}</div></div>
+{{ end }}
+{{ $groups := slice }}
+{{ with .RegularPages }}{{ $groups = $groups | append (dict "name" $.LinkTitle "pages" .) }}{{ end }}
+{{ range $s := .Sections }}
+  {{ with partial "func/ordered-pages.html" $s }}{{ $groups = $groups | append (dict "name" $s.LinkTitle "pages" .) }}{{ end }}
+{{ end }}
+{{ with $groups }}
+<section class="band" data-articles aria-labelledby="articles-title">
+  <div class="frame">
+    <div class="articles-head">
+      <h2 id="articles-title">{{ T "articles" }}</h2>
+      <div class="articles-filter js-only">
+        {{ if gt (len .) 1 }}
+        <label><span class="sr-only">{{ T "category" }}</span>
+          <select data-articles-category>
+            <option value="">{{ T "allCategories" }}</option>
+            {{ range . }}<option>{{ .name }}</option>{{ end }}
+          </select>
+        </label>
+        {{ end }}
+        <label class="field">{{ partial "icon.html" "search" }}<span class="sr-only">{{ T "filterArticles" }}</span>
+          <input type="search" placeholder="{{ T "filterArticles" }}" data-articles-query autocomplete="off">
+        </label>
+      </div>
+    </div>
+    <div class="cells-clip"><ul class="cells">
+      {{ range . }}{{ $name := .name }}{{ range .pages }}
+      <li class="cell" data-category="{{ $name }}">
+        <span class="tag">{{ $name }}</span>
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        {{ with .Description }}<p>{{ . | $.Page.RenderString }}</p>{{ end }}
+      </li>
+      {{ end }}{{ end }}
+    </ul></div>
+    <p class="articles-empty" role="status" data-articles-empty data-text="{{ T "noArticles" }}"></p>
+  </div>
+</section>
+{{ end }}

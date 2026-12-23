@@ -1,0 +1,20 @@
+{{/* The lantern on the home page. Set params.heroImage to show a picture instead. */}}
+{{- with site.Params.heroImage -}}
+<img class="hero-art" src="{{ partial "func/file-url.html" (dict "page" $ "src" .) }}" alt="">
+{{- else -}}
+<svg class="hero-art" viewBox="0 0 420 300" aria-hidden="true">
+  <defs>
+    <radialGradient id="glow"><stop offset="0" stop-color="var(--accent)" stop-opacity=".55"/><stop offset=".45" stop-color="var(--accent)" stop-opacity=".14"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></radialGradient>
+    <linearGradient id="pane" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".35"/><stop offset=".6" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".7"/></linearGradient>
+  </defs>
+  <circle cx="210" cy="180" r="210" fill="url(#glow)"/>
+  <path d="M162 112h96l18 146H144z" fill="url(#pane)"/>
+  <path d="M210 176c14 18 20 28 20 40a20 20 0 0 1-40 0c0-12 6-22 20-40" fill="#fff" fill-opacity=".85"/>
+  <g fill="none" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M210 0v28"/><circle cx="210" cy="44" r="16"/>
+    <path d="M178 82c0-14 14-22 32-22s32 8 32 22M150 100l28-18h64l28 18zM150 100v12h120v-12"/>
+    <path d="M162 112 144 258M258 112l18 146M194 112l-6 146M226 112l6 146M153 185h114"/>
+    <path d="M134 258h152v14H134zM146 272h128v14H146z"/>
+  </g>
+</svg>
+{{- end -}}

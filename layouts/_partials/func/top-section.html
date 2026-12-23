@@ -1,0 +1,6 @@
+{{/* The top-level section a page is in, or false when it has none. */}}
+{{- $top := false -}}
+{{- if or .IsPage .IsSection -}}
+  {{- with .FirstSection -}}{{- if and .IsSection (not .IsHome) -}}{{- $top = . -}}{{- end -}}{{- end -}}
+{{- end -}}
+{{- return $top -}}

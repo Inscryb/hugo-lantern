@@ -1,0 +1,137 @@
+baseURL = "https://example.org/"
+title = "Lantern Docs"
+theme = "hugo-lantern"
+themesDir = "../.."
+defaultContentLanguage = "en"
+enableRobotsTXT = true
+# Lantern can show tags and categories; remove this line to use them.
+disableKinds = ["taxonomy", "term"]
+# Adds "Last updated" from git when showLastUpdated is on.
+# enableGitInfo = true
+
+[languages.en]
+  locale = "en-US"
+  label = "English"
+
+[params]
+  description = "Write clear documentation, and help readers find their way through it."
+  colorScheme = "auto"
+  accentColor = "#ffb938"
+  logo = ""
+  heroImage = ""
+  search = true
+  copyMarkdown = true
+  showLastUpdated = false
+  editURL = ""
+
+  [params.headerButton]
+    label = "Get started"
+    url = "/get-started/"
+
+  [params.feedback]
+    action = ""
+
+[menus]
+  [[menus.main]]
+    name = "Writing"
+    pageRef = "/writing"
+    weight = 1
+  [[menus.main]]
+    name = "Reference"
+    pageRef = "/reference"
+    weight = 2
+
+  # The columns on the home page.
+  [[menus.home]]
+    identifier = "start"
+    name = "Get started"
+    weight = 1
+  [[menus.home]]
+    parent = "start"
+    name = "Install Lantern"
+    pageRef = "/get-started/setup/install"
+    weight = 1
+  [[menus.home]]
+    parent = "start"
+    name = "Create your first page"
+    pageRef = "/get-started/setup/first-page"
+    weight = 2
+  [[menus.home]]
+    parent = "start"
+    name = "Sections and order"
+    pageRef = "/get-started/organize/sections"
+    weight = 3
+
+  [[menus.home]]
+    identifier = "write"
+    name = "Writing"
+    weight = 2
+  [[menus.home]]
+    parent = "write"
+    name = "Markdown basics"
+    pageRef = "/writing/basics/markdown"
+    weight = 1
+  [[menus.home]]
+    parent = "write"
+    name = "Alerts"
+    pageRef = "/writing/components/alerts"
+    weight = 2
+  [[menus.home]]
+    parent = "write"
+    name = "Code blocks"
+    pageRef = "/writing/components/code"
+    weight = 3
+  [[menus.home]]
+    parent = "write"
+    name = "Tabs and cards"
+    pageRef = "/writing/components/tabs-and-cards"
+    weight = 4
+
+  [[menus.home]]
+    identifier = "custom"
+    name = "Customize"
+    weight = 3
+  [[menus.home]]
+    parent = "custom"
+    name = "Colors and logo"
+    pageRef = "/customize/colors-and-logo"
+    weight = 1
+  [[menus.home]]
+    parent = "custom"
+    name = "Menus"
+    pageRef = "/customize/menus"
+    weight = 2
+  [[menus.home]]
+    parent = "custom"
+    name = "Languages"
+    pageRef = "/customize/languages"
+    weight = 3
+
+  [[menus.home]]
+    identifier = "more"
+    name = "More docs"
+    weight = 4
+  [[menus.home]]
+    parent = "more"
+    name = "Settings"
+    pageRef = "/reference/settings"
+    weight = 1
+  [[menus.home]]
+    parent = "more"
+    name = "Hugo documentation"
+    url = "https://gohugo.io/documentation/"
+    weight = 2
+
+  [[menus.support]]
+    name = "Ask the Hugo community"
+    url = "https://discourse.gohugo.io/"
+    weight = 1
+
+  [[menus.footer]]
+    name = "Settings"
+    pageRef = "/reference/settings"
+    weight = 1
+  [[menus.footer]]
+    name = "Hugo"
+    url = "https://gohugo.io/"
+    weight = 2

@@ -1,0 +1,5 @@
+<ul class="page-list">
+  {{ range . }}
+  <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ $p := . }}{{ with .Description }}<p>{{ . | $p.RenderString }}</p>{{ end }}</li>
+  {{ end }}
+</ul>

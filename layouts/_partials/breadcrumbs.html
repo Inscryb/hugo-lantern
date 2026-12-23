@@ -1,0 +1,11 @@
+<div class="subbar">
+  {{ if .top }}
+  <button type="button" class="sidebar-toggle js-only" data-sidebar-toggle aria-controls="sidebar" aria-expanded="true" aria-label="{{ T "toggleSidebar" }}">{{ partial "icon.html" "sidebar" }}</button>
+  {{ end }}
+  <nav aria-label="{{ T "breadcrumbs" }}">
+    <ol class="breadcrumbs">
+      {{ range .page.Ancestors.Reverse }}<li><a href="{{ .RelPermalink }}">{{ if .IsHome }}{{ T "home" }}{{ else }}{{ .LinkTitle }}{{ end }}</a></li>{{ end }}
+      <li aria-current="page">{{ or .page.LinkTitle (T "notFoundTitle") }}</li>
+    </ol>
+  </nav>
+</div>

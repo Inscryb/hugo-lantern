@@ -1,0 +1,9 @@
+name = "Lantern"
+license = "MIT"
+description = "A documentation theme with product landing pages, a section sidebar, instant search and light and dark modes."
+tags = ["docs", "documentation", "knowledge base", "search", "dark mode", "responsive", "multilingual"]
+features = ["search", "dark mode", "table of contents", "alerts", "tabs", "multilingual"]
+min_version = "0.158.0"
+
+[author]
+  name = "Inscryb"

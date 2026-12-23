@@ -1,0 +1,8 @@
+{{- $lang := or .Type "text" -}}
+<div class="code">
+  <div class="code-head">
+    <span>{{ with .Attributes.title }}{{ . }}{{ else }}{{ $lang }}{{ end }}</span>
+    <button type="button" class="icon-button js-only" data-copy-code aria-label="{{ T "copy" }}" data-copied="{{ T "copied" }}" data-failed="{{ T "copyFailed" }}">{{ partial "icon.html" "copy" }}</button>
+  </div>
+  {{ (transform.HighlightCodeBlock . (dict "noClasses" false)).Wrapped }}
+</div>

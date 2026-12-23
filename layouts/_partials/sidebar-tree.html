@@ -1,0 +1,18 @@
+{{- $page := .page -}}{{- $level := .level -}}
+<ul class="tree tree-{{ $level }}">
+  {{- range .section.Pages }}
+  {{- if and .IsSection .Pages }}
+  <li>
+    <details{{ if or (eq . $page) (.IsAncestor $page) }} open{{ end }}>
+      <summary>{{ .LinkTitle }}{{ partial "icon.html" "chevron" }}</summary>
+      {{- if .RawContent }}
+      <a class="tree-link" href="{{ .RelPermalink }}"{{ if eq . $page }} aria-current="page"{{ end }}>{{ T "overview" }}</a>
+      {{- end }}
+      {{ partial "sidebar-tree.html" (dict "section" . "page" $page "level" (add $level 1)) }}
+    </details>
+  </li>
+  {{- else }}
+  <li><a class="tree-link" href="{{ .RelPermalink }}"{{ if eq . $page }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a></li>
+  {{- end }}
+  {{- end }}
+</ul>

@@ -1,0 +1,18 @@
+{{- $u := urls.Parse .Destination -}}
+{{- $src := .Destination -}}
+{{- $size := "" -}}
+{{- if not $u.IsAbs -}}
+  {{- with or (.PageInner.Resources.Get $u.Path) (resources.Get $u.Path) -}}
+    {{- $src = .RelPermalink -}}
+    {{- if and (eq .ResourceType "image") (ne .MediaType.SubType "svg") -}}
+      {{- $size = printf `width="%d" height="%d"` .Width .Height -}}
+    {{- end -}}
+  {{- else -}}
+    {{- if strings.HasPrefix $src "/" }}{{ $src = relURL (strings.TrimPrefix "/" $src) }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- if and .IsBlock .Title -}}
+<figure><img src="{{ $src | safeURL }}" alt="{{ .PlainText }}" {{ $size | safeHTMLAttr }} loading="lazy"><figcaption>{{ .Title }}</figcaption></figure>
+{{- else -}}
+<img src="{{ $src | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} {{ $size | safeHTMLAttr }} loading="lazy">
+{{- end -}}

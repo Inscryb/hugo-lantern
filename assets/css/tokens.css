@@ -1,0 +1,32 @@
+/* Each color is light-dark(light, dark). Override any of these in assets/css/custom.css. */
+:root {
+  color-scheme: light dark;
+
+  --accent: #ffb938;
+  --on-accent: #1d1503;
+
+  --bg: light-dark(#ffffff, #0c0f1a);
+  --surface: light-dark(#f4f6fb, #141929);
+  --surface-strong: light-dark(#e6eaf4, #212842);
+  --line: light-dark(#d9deea, #262d42);
+  --line-strong: light-dark(#8791aa, #66708f);
+  --text: light-dark(#151a2b, #eceef6);
+  --muted: light-dark(#566079, #a0a9c2);
+  --link: light-dark(#2748b8, #aac2ff);
+
+  --note: light-dark(#2748b8, #aac2ff);
+  --tip: light-dark(#13693f, #74d8a2);
+  --important: light-dark(#7034b4, #cfa8ff);
+  --warning: light-dark(#855200, #ffc65c);
+  --caution: light-dark(#b32433, #ff9a9f);
+
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  --header: 64px;
+  --subbar: 44px;
+  --sidebar: 316px;
+  --radius: 6px;
+}
+[data-scheme="light"] { color-scheme: light; }
+[data-scheme="dark"] { color-scheme: dark; }

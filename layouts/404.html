@@ -1,0 +1,10 @@
+{{ define "main" }}
+<div class="not-found">
+  <h1>{{ T "notFoundTitle" }}</h1>
+  <p class="lead">{{ T "notFoundText" }}</p>
+  <p class="actions">
+    <a class="button button-primary" href="{{ site.Home.RelPermalink }}">{{ T "goHome" }}</a>
+    {{ if ne site.Params.search false }}<button type="button" class="button" data-search-open>{{ T "searchDocs" }}</button>{{ end }}
+  </p>
+</div>
+{{ end }}

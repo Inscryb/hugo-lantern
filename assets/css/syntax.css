@@ -1,0 +1,25 @@
+/* Colors for Hugo's syntax highlighter (Chroma). */
+.chroma {
+  --syn-key: light-dark(#a3266c, #ff9dc4);
+  --syn-str: light-dark(#13693f, #8fdcae);
+  --syn-num: light-dark(#8a4b00, #ffc27a);
+  --syn-fn: light-dark(#6334b5, #ccb0ff);
+  --syn-name: light-dark(#2748b8, #a9c4ff);
+}
+.chroma :is(.c, .ch, .cm, .c1, .cs, .cp, .cpf) { color: var(--muted); font-style: italic; }
+.chroma :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .ow) { color: var(--syn-key); }
+.chroma :is(.s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss, .ld) { color: var(--syn-str); }
+.chroma :is(.m, .mb, .mf, .mh, .mi, .il, .mo, .l) { color: var(--syn-num); }
+.chroma :is(.nf, .fm, .nc, .nd, .ne) { color: var(--syn-fn); }
+.chroma :is(.na, .nb, .bp, .nt, .nv, .vc, .vg, .vi, .no) { color: var(--syn-name); }
+.chroma .gi { color: var(--tip); background: color-mix(in srgb, var(--tip) 12%, transparent); }
+.chroma .gd { color: var(--caution); background: color-mix(in srgb, var(--caution) 12%, transparent); }
+.chroma :is(.gh, .gu, .gp) { color: var(--muted); }
+.chroma .ge { font-style: italic; }
+.chroma .gs { font-weight: 600; }
+.chroma .hl { display: block; margin-inline: -16px; padding-inline: 13px 16px; border-inline-start: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.chroma :is(.ln, .lnt) { margin-inline-end: 14px; color: var(--muted); user-select: none; }
+.chroma .lntable { width: 100%; border-spacing: 0; }
+.chroma .lntd { padding: 0; vertical-align: top; }
+.chroma .lntd:last-child { width: 100%; }
+.chroma .lntd pre { padding: 0; }

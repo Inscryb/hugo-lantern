@@ -1,0 +1,11 @@
+<header class="article-header">
+  <h1>{{ .Title }}</h1>
+  {{ with .Description }}<p class="lead">{{ . | $.Page.RenderString }}</p>{{ end }}
+  {{ if and .IsPage (ne site.Params.copyMarkdown false) (ne .Params.copyMarkdown false) }}
+  {{ $url := partial "func/markdown-url.html" . }}
+  <div class="article-tools">
+    <button type="button" class="pill js-only" data-copy-url="{{ $url }}" data-copied="{{ T "copied" }}" data-failed="{{ T "copyFailed" }}">{{ T "copyMarkdown" }}</button>
+    <a href="{{ $url }}">{{ T "viewMarkdown" }}</a>
+  </div>
+  {{ end }}
+</header>
